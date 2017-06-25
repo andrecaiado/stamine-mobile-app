@@ -1,0 +1,39 @@
+<ion-header>
+  <ion-navbar color="orange">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title *ngIf="id != null">Despesa</ion-title>
+    <ion-title *ngIf="id == null ">Nova despesa</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <form (submit)="saveExpense()">
+    <input type="hidden" (ngModel)="id" name="id" /> 
+    <ion-list>
+      <ion-item>
+        <ion-label stacked>Data</ion-label>
+        <ion-datetime [(ngModel)]="date" name="date" displayFormat="DD-MM-YYYY" required></ion-datetime>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked>Categoria</ion-label>
+        <ion-select [(ngModel)]="category" name="category" type="text" required>
+          <ion-option value="MEP">Manicure e pedicure</ion-option>
+          <ion-option value="CAB">Cabeleireiro</ion-option>
+          <ion-option value="DEP">Depilação</ion-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked>Descrição</ion-label>
+        <ion-textarea [(ngModel)]="description" name="description" type="text" rows="3" required></ion-textarea>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked>Total (euros)</ion-label>
+        <ion-input [(ngModel)]="total" name="total" type="number" required placeholder="0,00"></ion-input>
+      </ion-item>
+    </ion-list>
+    <button ion-button type="submit">Gravar</button>
+    <button ion-button type="button" *ngIf="id" color="danger" (click)="deleteExpense()" item-right>Apagar</button>
+  </form>
+</ion-content>

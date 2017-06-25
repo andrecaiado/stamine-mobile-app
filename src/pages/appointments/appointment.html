@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-navbar color="orange">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title *ngIf="id != null">Marcação</ion-title>
+    <ion-title *ngIf="id == null ">Nova marcação</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <form (submit)="saveAppointment()">
+    <input type="hidden" (ngModel)="id" name="id" /> 
+    <ion-list>
+      <ion-item>
+        <ion-label stacked>Data</ion-label>
+        <ion-datetime [(ngModel)]="date" name="date" displayFormat="DD-MM-YYYY HH:mm" required></ion-datetime>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked>Cliente</ion-label>
+        <ion-select [(ngModel)]="id_client" name="id_client" type="text" required>
+          <ion-option *ngFor="let client of clients" value="{{client.id}}">{{client.name}} ({{client.location}})</ion-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked>Serviço</ion-label>
+        <ion-select [(ngModel)]="id_service" name="id_service" type="text" required (ionChange)="getServicePrice()">
+          <ion-option *ngFor="let servico of services_mep" value="{{servico.id}}">{{servico.category}} - {{servico.designation}}</ion-option>
+          <ion-option *ngFor="let servico of services_cab" value="{{servico.id}}">{{servico.category}} - {{servico.designation}}</ion-option>
+          <ion-option *ngFor="let servico of services_dep" value="{{servico.id}}">{{servico.category}} - {{servico.designation}}</ion-option>
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked>Total (euros)</ion-label>
+        <ion-input [(ngModel)]="total" name="total" type="number" required placeholder="0,00" value="{{total}}"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked>Notas</ion-label>
+        <ion-textarea [(ngModel)]="notes" name="notes" type="text" rows="2"></ion-textarea>
+      </ion-item>
+      <ion-item style="padding-top:10px;">
+        <ion-label stacked>Realizada</ion-label>
+        <ion-toggle  [(ngModel)]="status" name="status"></ion-toggle >
+      </ion-item>
+    </ion-list>
+    <button ion-button type="submit">Gravar</button>
+    <button ion-button type="button" *ngIf="id" color="danger" (click)="deleteAppointment()" item-right>Apagar</button>
+  </form>
+</ion-content>

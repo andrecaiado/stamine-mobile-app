@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-navbar color="orange">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Marcações</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content style="background-color:white;">
+
+  <ion-refresher (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Puxe para actualizar"
+      refreshingSpinner="circles"
+      refreshingText="A actualizar...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <ion-list>
+    <ion-item *ngFor="let item of items" (click)="itemTapped($event, item)">
+      <h2><b>{{item.client.name}}</b> ({{item.client.location}})</h2>
+      <p>{{item.date | date:'fullDate'}}, {{item.date | date:'HH:mm'}}</p>
+      <h3>{{item.service.designation}}</h3>
+      <p style="font-size:12px;" *ngIf="item.notes">Notas: {{item.notes}}</p>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

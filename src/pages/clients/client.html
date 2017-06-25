@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-navbar color="orange">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title *ngIf="name != '' ">{{name}}</ion-title>
+    <ion-title *ngIf="name == '' || name == null ">Novo cliente</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <form (submit)="saveClient()">
+    <input type="hidden" (ngModel)="id" name="id" /> 
+    <ion-list>
+      <ion-item>
+        <ion-label stacked>Nome</ion-label>
+        <ion-input [(ngModel)]="name" name="name" type="text" required></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked>Localidade</ion-label>
+        <ion-input [(ngModel)]="location" name="location" type="text" required></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label stacked>Notas</ion-label>
+        <ion-textarea [(ngModel)]="notes" name="notes" type="text" rows="3"></ion-textarea>
+      </ion-item>
+    </ion-list>
+    <button ion-button type="submit">Gravar</button>
+    <button ion-button type="button" *ngIf="id" color="danger" (click)="deleteClient()" item-right>Apagar</button>
+  </form>
+</ion-content>

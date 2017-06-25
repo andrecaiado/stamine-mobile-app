@@ -1,0 +1,9 @@
+
+<ion-tabs [selectedIndex]='tabIndex' #myTabs tabsPlacement="top" color="orange" fixed>
+  <ion-tab [root]="tab1Root" tabTitle="Pendentes"></ion-tab>
+  <ion-tab [root]="tab2Root" tabTitle="Realizadas"></ion-tab>
+</ion-tabs>
+
+<ion-fab right bottom>
+  <button ion-fab color="orange" (click)="newAppointment()"><ion-icon name="add"></ion-icon></button>
+</ion-fab>

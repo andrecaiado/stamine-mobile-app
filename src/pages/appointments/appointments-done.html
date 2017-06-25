@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-navbar color="orange">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Marcações</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content style="background-color:white;">
+
+  <ion-item>
+    <ion-label>Escolha o ano das marcações</ion-label>
+    <ion-select [(ngModel)]="appointmentsYear" name="appointmentsYear" (ngModelChange)='refreshOnYearChange()'>
+      <ion-option *ngFor="let item of appointmentsAllTimeYears" value="{{item}}">{{item}}</ion-option>
+    </ion-select>
+  </ion-item>
+  
+  <ion-refresher (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Puxe para actualizar"
+      refreshingSpinner="circles"
+      refreshingText="A actualizar...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <ion-grid>
+    <ion-row style="padding:10px;font-weight:bold;background-color:#F5F5F5;border-bottom:solid 1px #DDDDDD;">
+      <ion-col col-3>Data</ion-col>
+      <ion-col col-4>Cliente</ion-col>
+      <ion-col col-5>Serviço</ion-col>
+    </ion-row>
+
+    <ion-row style="padding:10px;border-bottom:solid 1px #DDDDDD;background-color:white;" *ngFor="let item of items" (click)="itemTapped($event, item)">
+      <ion-col col-3>{{item.date | date:'dd-MM-yyyy'}}</ion-col>
+      <ion-col col-4>{{item.client.name}} ({{item.client.location}})</ion-col>
+      <ion-col col-5>{{item.service.designation}}</ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

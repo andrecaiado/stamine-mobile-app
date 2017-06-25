@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-navbar color="orange">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Estado geral</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content style="background-color:white;">
+
+  
+  <ion-refresher (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Puxe para actualizar"
+      refreshingSpinner="circles"
+      refreshingText="A actualizar...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+
+  <ion-grid>
+    <ion-row>
+
+      <ion-col col-12>
+        <ion-item>
+          <ion-label>Ano</ion-label>
+          <ion-select [(ngModel)]="dashboardYear" name="dashboardYear" value="dashboardYear" (ngModelChange)='refreshOnChange()'>
+            <ion-option *ngFor="let item of dashboardYears" value="{{item}}">{{item}}</ion-option>
+          </ion-select>
+        </ion-item>
+      </ion-col>
+
+    </ion-row>
+  
+    <ion-row class="gridCharts">
+
+      <ion-col align="center" col-12>
+        <h5 class="titleCharts"><b>Lucro geral por mês</b></h5>
+        <canvas #chartCompProfitCanvas class="canvasCharts"></canvas>
+      </ion-col>
+
+    </ion-row>
+
+    <ion-row class="gridCharts">
+      <ion-col align="center" col-6>
+        <h5 class="titleCharts"><b>Geral</b></h5>
+        <canvas #chartGeralCanvas class="canvasCharts"></canvas>
+        <p class="labelCharts">
+          Lucro: <b>{{total_profit | currencyFormat}}</b>
+          <br/> 
+          Receitas: <b>{{total_income | currencyFormat}} ({{total_income_perc | number : '1.2-2'}}%)</b>
+          <br/> 
+          Despesas: <b>{{total_expenses | currencyFormat}} ({{total_expenses_perc | number : '1.2-2'}}%)</b>
+        </p>
+      </ion-col>
+      <ion-col align="center" col-6>
+        <h5 class="titleCharts"><b>Manicure e pedicure</b></h5>
+        <canvas #chartMEPCanvas class="canvasCharts"></canvas>
+        <p class="labelCharts">
+          Lucro: <b>{{mep_profit | currencyFormat}}</b>
+          <br/> 
+          Receitas: <b>{{mep_income | currencyFormat}} ({{mep_income_perc | number : '1.2-2'}}%)</b>
+          <br/> 
+          Despesas: <b>{{mep_expenses | currencyFormat}} ({{mep_expenses_perc | number : '1.2-2'}}%)</b>
+        </p>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="gridCharts">
+      <ion-col align="center" col-6>
+        <h5 class="titleCharts"><b>Cabeleireiro</b></h5>
+        <canvas #chartCABCanvas class="canvasCharts"></canvas>
+        <p class="labelCharts">
+          Lucro: <b>{{cab_profit | currencyFormat}}</b>
+          <br/> 
+          Receitas: <b>{{cab_income | currencyFormat}} ({{cab_income_perc | number : '1.2-2'}}%)</b>
+          <br/> 
+          Despesas: <b>{{cab_expenses | currencyFormat}} ({{cab_expenses_perc | number : '1.2-2'}}%)</b>
+        </p>
+      </ion-col>
+      <ion-col align="center" col-6>
+        <h5 class="titleCharts"><b>Depilação</b></h5>
+        <canvas #chartDEPCanvas class="canvasCharts"></canvas>
+        <p class="labelCharts">
+          Lucro: <b>{{dep_profit | currencyFormat}}</b>
+          <br/> 
+          Receitas: <b>{{dep_income | currencyFormat}} ({{dep_income_perc | number : '1.2-2'}}%)</b>
+          <br/> 
+          Despesas: <b>{{dep_expenses | currencyFormat}} ({{dep_expenses_perc | number : '1.2-2'}}%)</b>
+        </p>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+
+</ion-content>

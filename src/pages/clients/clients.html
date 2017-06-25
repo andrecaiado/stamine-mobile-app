@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-navbar color="orange">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Clientes</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+ 
+  <ion-refresher (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Puxe para actualizar"
+      refreshingSpinner="circles"
+      refreshingText="A actualizar...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <ion-item-group *ngFor="let group of groupedItems">
+    <ion-item-divider color="light">{{group.letter}}</ion-item-divider>
+    <ion-item *ngFor="let item of group.items" (click)="itemTapped($event, item)">{{item.name}}
+    <p style="color:gray;font-size:small;">{{item.location}}</p>
+    </ion-item>
+  </ion-item-group>
+ 
+  <ion-fab right bottom>
+   <button ion-fab color="orange" (click)="newClient()"><ion-icon name="add"></ion-icon></button>
+  </ion-fab>
+</ion-content>

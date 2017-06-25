@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-navbar color="orange">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Catálogo de serviços</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content style="background-color:white;">
+
+  <ion-refresher (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+      pullingIcon="arrow-dropdown"
+      pullingText="Puxe para actualizar"
+      refreshingSpinner="circles"
+      refreshingText="A actualizar...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <ion-grid>
+    <ion-row style="padding:10px;font-weight:bold;background-color:#F5F5F5;border-bottom:solid 1px #DDDDDD;">
+      <ion-col col-9>Designação</ion-col>
+      <ion-col style="text-align:right;" col-3>Preço €</ion-col>
+    </ion-row>
+
+    <ion-row style="padding:10px;border-bottom:solid 1px #DDDDDD;background-color:white;" *ngFor="let item of items" (click)="itemTapped($event, item)">
+      <ion-col col-9>{{item.designation}}</ion-col>
+      <ion-col style="text-align:right;" col-3>{{item.price | currencyFormat}}</ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

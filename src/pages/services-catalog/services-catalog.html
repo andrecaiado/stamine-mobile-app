@@ -1,0 +1,10 @@
+
+<ion-tabs [selectedIndex]='tabIndex' #myTabs tabsPlacement="top" color="orange" fixed>
+  <ion-tab [root]="tab1Root" tabTitle="Manicure e pedicure"></ion-tab>
+  <ion-tab [root]="tab2Root" tabTitle="Cabeleireiro"></ion-tab>
+  <ion-tab [root]="tab3Root" tabTitle="Depilação"></ion-tab>
+</ion-tabs>
+
+<ion-fab right bottom>
+  <button ion-fab color="orange" (click)="newService()"><ion-icon name="add"></ion-icon></button>
+</ion-fab>

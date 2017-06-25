@@ -1,0 +1,20 @@
+<ion-header>
+  <ion-navbar color="orange">
+    <button ion-button menuToggle>
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Configurações</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <form (submit)="saveSettings()">
+    <ion-list>
+      <ion-item>
+        <ion-label floating>API URL</ion-label>
+        <ion-input [(ngModel)]="api_url" name="api_url" type="text" required></ion-input>
+      </ion-item>
+    </ion-list>
+    <button ion-button type="submit">Gravar</button>
+  </form>
+</ion-content>
