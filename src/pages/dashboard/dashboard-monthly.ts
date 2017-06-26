@@ -52,8 +52,8 @@ export class DashboardMonthlyPage {
     }
 
     ngOnInit() {
-        let thisMonth:number = new Date().getMonth()+1;
-        this.dashboardMonth = thisMonth.toString(); 
+        
+        this.dashboardMonth = new Date().getMonth().toString(); 
         this.dashboardYear = new Date().getFullYear().toString();
         
         this.startDate = "01-"+this.dashboardMonth+"-"+this.dashboardYear;
@@ -65,7 +65,6 @@ export class DashboardMonthlyPage {
 
         this.getAllData();
 
-        
     }
 
     getAllData() {
