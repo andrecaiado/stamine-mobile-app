@@ -409,78 +409,119 @@ export class DashboardYearlyPage {
     chartCompProfit: any;
 
     drawCharts() {
+
+        //Destruir o conteudo das canvas caso os gráficos anteriores ainda estejam em memória
+        if (this.chartGeral != undefined || this.chartGeral != null) {
+            this.chartGeral.destroy();
+        }
+        if (this.chartMEP != undefined || this.chartMEP != null) {
+            this.chartMEP.destroy();
+        }
+        if (this.chartCAB != undefined || this.chartCAB != null) {
+            this.chartCAB.destroy();
+        }
+        if (this.chartDEP != undefined || this.chartDEP != null) {
+            this.chartDEP.destroy();
+        }
+        if (this.chartCompProfit != undefined || this.chartCompProfit != null) {
+            this.chartCompProfit.destroy();
+        }
         
         //Geral
-        this.chartGeral = new Chart(this.chartGeralCanvas.nativeElement, {
+        if ( this.total_income_perc > 0 || this.total_expenses_perc > 0 ) {
 
-            type: 'doughnut',
-            data: {
-                
-                datasets: [{
-                    label: '# of Votes',
-                    data: [this.total_income_perc, this.total_expenses_perc],
-                    backgroundColor: [
-                        'rgba(0, 255, 0, 0.5)',
-                        'rgba(255, 0, 0, 0.5)'
-                    ]
-                }]
-            }
+            this.chartGeral = new Chart(this.chartGeralCanvas.nativeElement, {
 
-        });
+                type: 'doughnut',
+                data: {
+                    
+                    datasets: [{
+                        label: '# of Votes',
+                        data: [ parseFloat(this.total_income_perc.toFixed(2)) , parseFloat(this.total_expenses_perc.toFixed(2)) ],
+                        backgroundColor: [
+                            'rgba(0, 255, 0, 0.5)',
+                            'rgba(255, 0, 0, 0.5)'
+                        ]
+                    }]
+                }
 
+            });
+
+        } else {
+            this.chartGeral.destroy();
+        }
+        
         //MEP
-        this.chartMEP = new Chart(this.chartMEPCanvas.nativeElement, {
+        if ( this.mep_income_perc > 0 || this.mep_expenses_perc > 0 ) {
 
-            type: 'doughnut',
-            data: {
-                
-                datasets: [{
-                    label: '# of Votes',
-                    data: [this.mep_income_perc, this.mep_expenses_perc],
-                    backgroundColor: [
-                        'rgba(0, 255, 0, 0.5)',
-                        'rgba(255, 0, 0, 0.5)'
-                    ]
-                }]
-            }
+            this.chartMEP = new Chart(this.chartMEPCanvas.nativeElement, {
 
-        });
+                type: 'doughnut',
+                data: {
+                    
+                    datasets: [{
+                        label: '# of Votes',
+                        data: [ parseFloat(this.mep_income_perc.toFixed(2)) , parseFloat(this.mep_expenses_perc.toFixed(2)) ],
+                        backgroundColor: [
+                            'rgba(0, 255, 0, 0.5)',
+                            'rgba(255, 0, 0, 0.5)'
+                        ]
+                    }]
+                }
+
+            });
+
+        } else {
+            this.chartMEP.destroy();
+        }
 
         //CAB
-        this.chartCAB = new Chart(this.chartCABCanvas.nativeElement, {
+        if ( this.cab_income_perc > 0 || this.cab_expenses_perc > 0 ) {
 
-            type: 'doughnut',
-            data: {
-                
-                datasets: [{
-                    label: '# of Votes',
-                    data: [this.cab_income_perc, this.cab_expenses_perc],
-                    backgroundColor: [
-                        'rgba(0, 255, 0, 0.5)',
-                        'rgba(255, 0, 0, 0.5)'
-                    ]
-                }]
-            }
+            this.chartCAB = new Chart(this.chartCABCanvas.nativeElement, {
 
-        });
+                type: 'doughnut',
+                data: {
+                    
+                    datasets: [{
+                        label: '# of Votes',
+                        data: [ parseFloat(this.cab_income_perc.toFixed(2)) , parseFloat(this.cab_expenses_perc.toFixed(2)) ],
+                        backgroundColor: [
+                            'rgba(0, 255, 0, 0.5)',
+                            'rgba(255, 0, 0, 0.5)'
+                        ]
+                    }]
+                }
+
+            });
+
+        } else {
+            this.chartCAB.destroy();
+        }
 
         //DEP
-        this.chartDEP = new Chart(this.chartDEPCanvas.nativeElement, {
+        if ( this.dep_income_perc > 0 || this.dep_expenses_perc > 0 ) {
 
-            type: 'doughnut',
-            data: {
-                
-                datasets: [{
-                    label: '# of Votes',
-                    data: [this.dep_income_perc, this.dep_expenses_perc],
-                    backgroundColor: [
-                        'rgba(0, 255, 0, 0.5)',
-                        'rgba(255, 0, 0, 0.5)'
-                    ]
-                }]
-            }
+            this.chartDEP = new Chart(this.chartDEPCanvas.nativeElement, {
 
-        });
+                type: 'doughnut',
+                data: {
+                    
+                    datasets: [{
+                        label: '# of Votes',
+                        data: [ parseFloat(this.dep_income_perc.toFixed(2)) , parseFloat(this.dep_expenses_perc.toFixed(2)) ],
+                        backgroundColor: [
+                            'rgba(0, 255, 0, 0.5)',
+                            'rgba(255, 0, 0, 0.5)'
+                        ]
+                    }]
+                }
+
+            });
+
+        } else {
+            this.chartDEP.destroy();
+        }
 
         //Comparativo lucro
         this.chartCompProfit = new Chart(this.chartCompProfitCanvas.nativeElement, {

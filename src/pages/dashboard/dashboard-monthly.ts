@@ -53,7 +53,8 @@ export class DashboardMonthlyPage {
 
     ngOnInit() {
         
-        this.dashboardMonth = new Date().getMonth().toString(); 
+        let thisMonth:number = new Date().getMonth()+1;
+        this.dashboardMonth = thisMonth.toString(); 
         this.dashboardYear = new Date().getFullYear().toString();
         
         this.startDate = "01-"+this.dashboardMonth+"-"+this.dashboardYear;
@@ -280,8 +281,26 @@ export class DashboardMonthlyPage {
     chartDEP: any;
     chartCompProfit: any;
 
+
     drawCharts() {
-        
+
+        //Destruir o conteudo das canvas caso os gráficos anteriores ainda estejam em memória
+        if (this.chartGeral != undefined || this.chartGeral != null) {
+            this.chartGeral.destroy();
+        }
+        if (this.chartMEP != undefined || this.chartMEP != null) {
+            this.chartMEP.destroy();
+        }
+        if (this.chartCAB != undefined || this.chartCAB != null) {
+            this.chartCAB.destroy();
+        }
+        if (this.chartDEP != undefined || this.chartDEP != null) {
+            this.chartDEP.destroy();
+        }
+        if (this.chartCompProfit != undefined || this.chartCompProfit != null) {
+            this.chartCompProfit.destroy();
+        }
+
         //Geral
         this.chartGeral = new Chart(this.chartGeralCanvas.nativeElement, {
 
@@ -290,7 +309,7 @@ export class DashboardMonthlyPage {
                 
                 datasets: [{
                     label: '# of Votes',
-                    data: [this.total_income_perc, this.total_expenses_perc],
+                    data: [ parseFloat(this.total_income_perc.toFixed(2)) , parseFloat(this.total_expenses_perc.toFixed(2)) ],
                     backgroundColor: [
                         'rgba(0, 255, 0, 0.5)',
                         'rgba(255, 0, 0, 0.5)'
@@ -308,7 +327,7 @@ export class DashboardMonthlyPage {
                 
                 datasets: [{
                     label: '# of Votes',
-                    data: [this.mep_income_perc, this.mep_expenses_perc],
+                    data: [ parseFloat(this.mep_income_perc.toFixed(2)) , parseFloat(this.mep_expenses_perc.toFixed(2)) ],
                     backgroundColor: [
                         'rgba(0, 255, 0, 0.5)',
                         'rgba(255, 0, 0, 0.5)'
@@ -326,7 +345,7 @@ export class DashboardMonthlyPage {
                 
                 datasets: [{
                     label: '# of Votes',
-                    data: [this.cab_income_perc, this.cab_expenses_perc],
+                    data: [ parseFloat(this.cab_income_perc.toFixed(2)) , parseFloat(this.cab_expenses_perc.toFixed(2)) ],
                     backgroundColor: [
                         'rgba(0, 255, 0, 0.5)',
                         'rgba(255, 0, 0, 0.5)'
@@ -344,7 +363,7 @@ export class DashboardMonthlyPage {
                 
                 datasets: [{
                     label: '# of Votes',
-                    data: [this.dep_income_perc, this.dep_expenses_perc],
+                    data: [ parseFloat(this.dep_income_perc.toFixed(2)) , parseFloat(this.dep_expenses_perc.toFixed(2)) ],
                     backgroundColor: [
                         'rgba(0, 255, 0, 0.5)',
                         'rgba(255, 0, 0, 0.5)'
