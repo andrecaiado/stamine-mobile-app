@@ -18,14 +18,23 @@
     </ion-refresher-content>
   </ion-refresher>
 
-  <ion-item-group *ngFor="let group of groupedItems">
-    <ion-item-divider color="light">{{group.letter}}</ion-item-divider>
-    <ion-item *ngFor="let item of group.items" (click)="itemTapped($event, item)">{{item.name}}
-    <p style="color:gray;font-size:small;">{{item.location}}</p>
-    </ion-item>
-  </ion-item-group>
+  <ion-list>
+    <ion-list-header>
+      <ion-label><h2>Mostrar apenas clientes activos</h2></ion-label>
+      <ion-toggle [(ngModel)]="statusFilter" name="statusFilter" (ngModelChange)='refreshOnChange()'></ion-toggle>
+    </ion-list-header>
+    <ion-item-group *ngFor="let group of groupedItems">
+      <ion-item-divider color="light">{{group.letter}}</ion-item-divider>
+      <ion-item *ngFor="let item of group.items" (click)="itemTapped($event, item)">{{item.name}}
+      <p style="color:gray;font-size:small;">{{item.location}}</p>
+      <ion-chip *ngIf="item.status==0" color="danger" style="position:absolute;right:12px;top:12px;">
+        <span style="padding-left:10px;padding-right:10px;">Inactivo</span>
+      </ion-chip>
+      </ion-item>
+    </ion-item-group>
+  </ion-list>
  
   <ion-fab right bottom>
-   <button ion-fab color="orange" (click)="newClient()"><ion-icon name="add"></ion-icon></button>
+    <button ion-fab color="orange" (click)="newClient()"><ion-icon name="add"></ion-icon></button>
   </ion-fab>
 </ion-content>

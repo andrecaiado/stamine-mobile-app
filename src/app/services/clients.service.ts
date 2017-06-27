@@ -12,19 +12,18 @@ export class ClientsService{
 
     constructor(http: Http) {
         this.http = http;
-        //this.baseUrl = 'http://localhost:8080/stamine/webapi';
         this.baseUrl = localStorage.getItem('api_url');
     }
 
-    getClients(): Observable<any> {
-        return this.http.get(this.baseUrl+'/clients')
+    getClients(status:String): Observable<any> {
+        return this.http.get(this.baseUrl+'/clients?'+status)
             .map(res => res.json());
             //.catch(this.handleError);
     }
 
-    createClient(name:string, location:string,notes:string): Observable<any> {
+    createClient(name:string,location:string,status:string,notes:string): Observable<any> {
 
-        let body = 'name='+name+'&location='+location+'&notes='+notes;
+        let body = 'name='+name+'&location='+location+'&status='+status+'&notes='+notes;
         let headers = new Headers();
         headers.append('Content-Type', 'application/x-www-form-urlencoded');
         let options = new RequestOptions({ headers: headers });
@@ -34,9 +33,9 @@ export class ClientsService{
             //.catch(this.handleError);
     }
 
-    updateClient(id:number, name:string, location:string,notes:string): Observable<any> {
+    updateClient(id:number,name:string,location:string,status:string,notes:string): Observable<any> {
 
-        let body = 'id='+id+'&name='+name+'&location='+location+'&notes='+notes;
+        let body = 'id='+id+'&name='+name+'&location='+location+'&status='+status+'&notes='+notes;
         let headers = new Headers();
         headers.append('Content-Type', 'application/x-www-form-urlencoded');
         let options = new RequestOptions({ headers: headers });
