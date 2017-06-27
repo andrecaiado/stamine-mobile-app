@@ -20,7 +20,8 @@ export class AppointmentPage {
   status: boolean;
   date: string;
   
-  clients:any = [];
+  clients_active:any = [];
+  clients_inactive:any = [];
   services_mep:any = [];
   services_cab:any = [];
   services_dep:any = [];
@@ -42,17 +43,19 @@ export class AppointmentPage {
   }
 
   ngOnInit() {
-        this.getClients();
+        this.getClients("1");
+        this.getClients("0");
         this.getServicesCatalogMEP();
         this.getServicesCatalogCAB();
         this.getServicesCatalogDEP();
   }
 
-  getClients() {
-    this.clientsService.getClients()
+  getClients(status:String) {
+    this.clientsService.getClients("status="+status)
         .subscribe(
             response => {
-                this.clients = response
+                if ( status == "1" ) { this.clients_active = response; }
+                if ( status == "0" ) { this.clients_inactive = response; }
             },
             error => {
                 console.log("Error HTTP Get Service"),

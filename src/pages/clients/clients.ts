@@ -9,6 +9,9 @@ import { ClientsService } from '../../app/services/clients.service';
 })
 export class ClientsPage {
 
+    statusFilter:boolean = true;
+    status:String;
+    
     items: any;
     groupedItems:any = [];
 
@@ -22,16 +25,22 @@ export class ClientsPage {
     }
 
     ngOnInit() {
-        this.getClients();
+        
+        if ( this.statusFilter ) {
+            this.status = "status=1";
+        } else {
+            this.status = "status=1&status=0";
+        }
+        this.getClients(this.status);
     }
 
-    getClients() {
+    getClients(status:String) {
         let loading = this.loadingCtrl.create({
             content: 'Aguarde por favor...'
         });
         loading.present();
         this.groupedItems = [];
-        this.clientsService.getClients()
+        this.clientsService.getClients(status)
             .subscribe(
                 response => {
                     this.groupedItems = this.groupItems(response),
@@ -88,8 +97,15 @@ export class ClientsPage {
     doRefresh(refresher) {
         
         setTimeout(() => {
+
+            if ( this.statusFilter ) {
+                this.status = "status=1";
+            } else {
+                this.status = "status=1&status=0";
+            }
+
             this.groupedItems = [];
-            this.clientsService.getClients()
+            this.clientsService.getClients(this.status)
                 .subscribe(
                     response => this.groupedItems = this.groupItems(response),
                     error => {
@@ -126,4 +142,16 @@ export class ClientsPage {
             item: item
         });
     }
+
+    refreshOnChange(){
+
+        if ( this.statusFilter ) {
+            this.status = "status=1";
+        } else {
+            this.status = "status=1&status=0";
+        }
+        this.getClients(this.status);
+
+    }
+
 }

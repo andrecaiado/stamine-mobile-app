@@ -13,6 +13,7 @@ export class ClientPage {
   id: number;
   name: string = '';
   location: string = '';
+  status: boolean = true;
   notes: string = '';
   
   postResult:string;
@@ -51,7 +52,10 @@ export class ClientPage {
       content: 'Aguarde por favor...'
     });
     loading.present();
-    this.clientsService.createClient(this.name,this.location,this.notes).subscribe(
+
+    let statusStr = this.status ? "1" : "0";
+    
+    this.clientsService.createClient(this.name,this.location,statusStr,this.notes).subscribe(
       data => {
         this.postResult = JSON.stringify(data), // put the data returned from the server in our variable
         console.log("Client created."), //run this code in all cases
@@ -72,7 +76,10 @@ export class ClientPage {
       content: 'Aguarde por favor...'
     });
     loading.present();
-    this.clientsService.updateClient(this.id,this.name,this.location,this.notes).subscribe(
+    
+    let statusStr = this.status ? "1" : "0";
+    
+    this.clientsService.updateClient(this.id,this.name,this.location,statusStr,this.notes).subscribe(
       data => {
         this.postResult = JSON.stringify(data), // put the data returned from the server in our variable
         console.log("Client updated."), //run this code in all cases
@@ -117,6 +124,7 @@ export class ClientPage {
     this.id = this.selectedItem['id'];
     this.name = this.selectedItem['name'];
     this.location = this.selectedItem['location'];
+    this.status = this.selectedItem['status'] == "1" ? true : false;
     this.notes = this.selectedItem['notes'];
   }
 

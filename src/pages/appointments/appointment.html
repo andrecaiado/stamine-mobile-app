@@ -19,7 +19,8 @@
       <ion-item>
         <ion-label stacked>Cliente</ion-label>
         <ion-select [(ngModel)]="id_client" name="id_client" type="text" required>
-          <ion-option *ngFor="let client of clients" value="{{client.id}}">{{client.name}} ({{client.location}})</ion-option>
+          <ion-option *ngFor="let client of clients_active" value="{{client.id}}">{{client.name}} ({{client.location}})</ion-option>
+          <ion-option *ngFor="let client of clients_inactive" value="{{client.id}}">* {{client.name}} ({{client.location}})</ion-option>
         </ion-select>
       </ion-item>
       <ion-item>
