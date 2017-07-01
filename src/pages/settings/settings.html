@@ -11,8 +11,16 @@
   <form (submit)="saveSettings()">
     <ion-list>
       <ion-item>
-        <ion-label floating>API URL</ion-label>
+        <ion-label stacked>API URL</ion-label>
         <ion-input [(ngModel)]="api_url" name="api_url" type="text" required></ion-input>
+      </ion-item>
+       <ion-item>
+        <ion-label stacked>API username</ion-label>
+        <ion-input [(ngModel)]="api_username" name="api_username" type="text" required></ion-input>
+      </ion-item>
+       <ion-item>
+        <ion-label stacked>API password</ion-label>
+        <ion-input [(ngModel)]="api_password" name="api_password" type="password" required></ion-input>
       </ion-item>
     </ion-list>
     <button ion-button type="submit">Gravar</button>
