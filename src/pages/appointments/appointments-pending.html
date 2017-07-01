@@ -24,6 +24,9 @@
       <p>{{item.date | date:'fullDate'}}, {{item.date | date:'HH:mm'}}</p>
       <h3>{{item.service.designation}}</h3>
       <p style="font-size:12px;" *ngIf="item.notes">Notas: {{item.notes}}</p>
+      <ion-chip *ngIf="item.status==0" color={{getDateDiff(item.date)[0]}} style="position:absolute;right:12px;top:12px;">
+        <span style="padding-top:0px;padding-left:10px;padding-right:10px;">{{getDateDiff(item.date)[1]}}</span>
+      </ion-chip>
     </ion-item>
   </ion-list>
 

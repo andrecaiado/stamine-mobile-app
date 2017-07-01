@@ -35,6 +35,7 @@ export class AppointmentsService{
         let body = 'id_client='+id_client+'&id_service='+id_service+'&date='+date+'&status='+status+'&total='+total+'&notes='+notes;
         let headers = new Headers();
         headers.append('Content-Type', 'application/x-www-form-urlencoded');
+        headers.append('Authorization', 'Basic ' + this.auth_enc);
         let options = new RequestOptions({ headers: headers });
  
         return this.http.post(this.baseUrl+'/appointments',body,options)
@@ -46,6 +47,7 @@ export class AppointmentsService{
         let body = 'id='+id+'&id_client='+id_client+'&id_service='+id_service+'&date='+date+'&status='+status+'&total='+total+'&notes='+notes;
         let headers = new Headers();
         headers.append('Content-Type', 'application/x-www-form-urlencoded');
+        headers.append('Authorization', 'Basic ' + this.auth_enc);
         let options = new RequestOptions({ headers: headers });
  
         return this.http.put(this.baseUrl+'/appointments',body,options)
