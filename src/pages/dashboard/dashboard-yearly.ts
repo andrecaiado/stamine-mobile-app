@@ -106,7 +106,7 @@ export class DashboardYearlyPage {
         this.endDate = "31-12-"+this.dashboardYear;
 
         //Saber qual o ultimo dia de fevereiro
-        this.lastDayFeb = moment( "2"+this.dashboardYear, "MM-YYYY" ).daysInMonth().toString();
+        this.lastDayFeb = moment( "2-"+this.dashboardYear, "MM-YYYY" ).daysInMonth().toString();
 
         this.getDashboardYears();
 
@@ -127,7 +127,7 @@ export class DashboardYearlyPage {
                     this.cab_income = data[1]['_body'] == null ? 0 : parseFloat(data[1]['_body']),
                     this.dep_income = data[2]['_body'] == null ? 0 : parseFloat(data[2]['_body']),
 
-                    this.mep_expenses =  data[3]['_body'] == null ? 0 : parseFloat(data[3]['_body']),
+                    this.mep_expenses = data[3]['_body'] == null ? 0 : parseFloat(data[3]['_body']),
                     this.cab_expenses = data[4]['_body'] == null ? 0 : parseFloat(data[4]['_body']),
                     this.dep_expenses = data[5]['_body'] == null ? 0 : parseFloat(data[5]['_body']),
 
@@ -330,7 +330,7 @@ export class DashboardYearlyPage {
                     this.cab_income = data[1]['_body'] == null ? 0 : parseFloat(data[1]['_body']),
                     this.dep_income = data[2]['_body'] == null ? 0 : parseFloat(data[2]['_body']),
                     
-                    this.mep_expenses =  data[3]['_body'] == null ? 0 : parseFloat(data[3]['_body']),
+                    this.mep_expenses = data[3]['_body'] == null ? 0 : parseFloat(data[3]['_body']),
                     this.cab_expenses = data[4]['_body'] == null ? 0 : parseFloat(data[4]['_body']),
                     this.dep_expenses = data[5]['_body'] == null ? 0 : parseFloat(data[5]['_body']),
 
