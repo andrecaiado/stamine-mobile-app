@@ -12,6 +12,19 @@ import { Chart } from 'chart.js';
   templateUrl: 'dashboard-yearly.html'
 })
 export class DashboardYearlyPage {
+    
+    dashboardYear:string = "";
+    dashboardYears:any = [];
+    
+    appointmentYears:any = [];
+    expensesYears:any = [];
+
+    startDate:string;
+    endDate:string;
+    lastDayFeb:string;
+
+    status:String = "1";
+    category:String = "MEP&categories=CAB&categories=DEP";
 
     total_profit:number = 0;
     total_income:number = 0;
@@ -37,7 +50,6 @@ export class DashboardYearlyPage {
     dep_income_perc:number = 0;
     dep_expenses_perc:number = 0;
 
-    lastDayFeb:String;
     income_m1:number = 0;
     income_m2:number = 0;
     income_m3:number = 0;
@@ -88,37 +100,101 @@ export class DashboardYearlyPage {
     color_profit_m11;
     color_profit_m12;
 
-    dashboardYear:string;
-    dashboardYears:any = [];
-    
-    startDate:string;
-    endDate:string;
-
     constructor(public navCtrl: NavController, private dashboardService: DashboardService, private appointmentsService: AppointmentsService, private expensesService: ExpensesService, public loadingCtrl: LoadingController, private toastCtrl: ToastController) {
         
     }
 
     ngOnInit() {
 
-        this.dashboardYear = new Date().getFullYear().toString();
+        this.setDates();
+
+        this.startDashboard();
+
+    }
+
+    setDates() {
+        
+        if ( this.dashboardYear == ""  || this.dashboardYear == null ) {
+            this.dashboardYear = new Date().getFullYear().toString();
+        }
+
+        let mY:String = "2-"+this.dashboardYear;
+        this.lastDayFeb = moment( mY, "MM-YYYY" ).daysInMonth().toString();
         
         this.startDate = "01-01-"+this.dashboardYear;
         this.endDate = "31-12-"+this.dashboardYear;
-
-        //Saber qual o ultimo dia de fevereiro
-        this.lastDayFeb = moment( "2-"+this.dashboardYear, "MM-YYYY" ).daysInMonth().toString();
-
-        this.getDashboardYears();
-
-        this.getAllData();
+        
     }
 
-    getAllData() {
+    startDashboard() {
 
         let loading = this.loadingCtrl.create({
             content: 'Aguarde por favor...'
         });
         loading.present();
+
+        this.appointmentsService.getAppointmentsYears(this.status,this.category)
+            .subscribe(
+                response => {
+                    this.appointmentYears = response
+                },
+                error => {
+                    console.log("Error HTTP Get Service"),
+                    loading.dismiss(),
+                    this.presentToast('Não foi possível ligar ao serviço!')
+                },
+                () => {
+                    this.getExpensesYears(loading)
+                }
+            );
+
+    }
+
+    getExpensesYears(loading) {
+
+        this.expensesService.getExpensesYears(this.category)
+            .subscribe(
+                response => {
+                    this.expensesYears = response
+                },
+                error => {
+                    console.log("Error HTTP Get Service"),
+                    loading.dismiss(),
+                    this.presentToast('Não foi possível ligar ao serviço!')
+                },
+                () => {
+                    
+                    this.dashboardYears = this.setDashboardYears(),
+                    
+                    this.getAllData(loading)
+                }
+            );
+
+    }
+
+    setDashboardYears () {
+
+        let thisArray = this.appointmentYears;
+        let otherArray = this.expensesYears;
+
+        let newArray:any = [];
+
+        //Adicionar o ano actual
+        let year = new Date().getFullYear().toString();
+        newArray.push = year;
+
+        newArray = thisArray.concat(otherArray).sort(function (a, b) {
+            //return a > b ? 1 : a < b ? -1 : 0; //ASC
+            return a < b ? 1 : a > b ? -1 : 0; //DESC
+        });
+
+        return newArray.filter(function (item, index) {
+            return newArray.indexOf(item) === index;
+        });
+        
+    };
+
+    getAllData(loading) {
 
         this.dashboardService.getAppointmentsAndExpensesValuesYearly(this.startDate,this.endDate,this.lastDayFeb,this.dashboardYear)
             .subscribe(
@@ -174,41 +250,6 @@ export class DashboardYearlyPage {
                     loading.dismiss()
                 }
             ) 
-    }
-
-    getDashboardYears() {
-
-        this.dashboardService.getAppointmentsAndExpensesYears()
-            .subscribe(
-                data => {
-                    this.extractYear(data[0]),
-                    this.extractYear(data[1])
-                },
-                error => {
-                    console.log("Error HTTP Get Service"),
-                    this.presentToast('Não foi possível ligar ao serviço!')
-                },
-                () => {
-
-                }
-            ) 
-
-    }
-
-    extractYear(items) {
-
-        let years = [];
- 
-        items.forEach((value, index) => {
-            
-            let year = new Date(value.date).getFullYear().toString();
-            
-            if ( this.dashboardYears.indexOf(year) < 0 ) {
-                this.dashboardYears.push(year);
-            } 
-            
-        });
-
     }
 
     calcTotals() {
@@ -311,10 +352,14 @@ export class DashboardYearlyPage {
 
     refreshOnChange() {
 
-        this.startDate = "01-01-"+this.dashboardYear;
-        this.endDate = "31-12-"+this.dashboardYear;
-        
-        this.getAllData();
+        let loading = this.loadingCtrl.create({
+            content: 'Aguarde por favor...'
+        });
+        loading.present();
+
+        this.setDates();
+
+        this.getAllData(loading);
 
     }
 
@@ -322,6 +367,7 @@ export class DashboardYearlyPage {
         
         setTimeout(() => {
 
+            this.setDates();
 
             this.dashboardService.getAppointmentsAndExpensesValuesYearly(this.startDate,this.endDate,this.lastDayFeb,this.dashboardYear)
             .subscribe(

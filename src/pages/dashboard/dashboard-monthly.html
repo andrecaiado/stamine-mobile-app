@@ -21,7 +21,7 @@
   <ion-grid>
     <ion-row>
 
-      <ion-col col-6>
+      <ion-col col-12>
         <ion-item>
           <ion-label>Mês</ion-label>
           <ion-select [(ngModel)]="dashboardMonth" name="dashboardMonth" (ngModelChange)='refreshOnChange()'>
@@ -41,7 +41,11 @@
         </ion-item>
       </ion-col>
 
-      <ion-col col-6>
+    </ion-row>
+    
+    <ion-row>
+
+      <ion-col col-12>
         <ion-item>
           <ion-label>Ano</ion-label>
           <ion-select [(ngModel)]="dashboardYear" name="dashboardYear" (ngModelChange)='refreshOnChange()'>
