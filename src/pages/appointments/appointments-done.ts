@@ -27,14 +27,63 @@ export class AppointmentsDonePage {
 
     ngOnInit() {
 
-        this.getAppointmentsAllTime(this.status,this.category,this.startDate,this.endDate,this.sortOrder);
+        this.getAppointments();
 
     }
 
-    getAppointments(status:String, category:String, startDate:String, endDate:String, sortOrder:String) {
+    getAppointments() {
+
+        let loading = this.loadingCtrl.create({
+            content: 'Aguarde por favor...'
+        });
+        loading.present();
+
+        this.appointmentsService.getAppointmentsYears(this.status,this.category)
+            .subscribe(
+                response => {
+                    this.appointmentsAllTimeYears = response
+                },
+                error => {
+                    console.log("Error HTTP Get Service"),
+                    loading.dismiss(),
+                    this.presentToast('Não foi possível ligar ao serviço!')
+                },
+                () => {
+                    this.setAppointmentsYears(),
+                    this.appointmentsYear = this.appointmentsAllTimeYears[0],
+                    this.startDate = "01-01-"+this.appointmentsYear,
+                    this.endDate = "31-12-"+this.appointmentsYear
+                    this.getAppointmentsList(loading)
+                }
+            );
+
+    }
+
+    setAppointmentsYears() {
+
+        let thisArray = this.appointmentsAllTimeYears;
+        let otherArray:any = [];
+        let newArray:any = [];
+
+        //Adicionar o ano actual
+        let year = new Date().getFullYear().toString();
+        otherArray.push = year;
+
+        newArray = thisArray.concat(otherArray).sort(function (a, b) {
+            //return a > b ? 1 : a < b ? -1 : 0; //ASC
+            return a < b ? 1 : a > b ? -1 : 0; //DESC
+        });
+
+        return newArray.filter(function (item, index) {
+            return newArray.indexOf(item) === index;
+        });
+        
+    };
+
+    getAppointmentsList(loading) {
        
         this.items = [];
-        this.appointmentsService.getAppointments(status,category,startDate,endDate,sortOrder)
+        this.appointmentsService.getAppointments(this.status,this.category,this.startDate,this.endDate,this.sortOrder)
             .subscribe(
                 response => {
                     this.items = response
@@ -42,6 +91,9 @@ export class AppointmentsDonePage {
                 error => {
                     console.log("Error HTTP Get Service"),
                     this.presentToast('Não foi possível ligar ao serviço!')
+                },
+                () => {
+                    loading.dismiss()
                 }
             );
     }
@@ -106,49 +158,6 @@ export class AppointmentsDonePage {
         toast.present();
     }
 
-    getAppointmentsAllTime(status:String, category:String, startDate:String, endDate:String, sortOrder:String) {
-       
-        let loading = this.loadingCtrl.create({
-            content: 'Aguarde por favor...'
-        });
-        loading.present();
-       
-        this.appointmentsService.getAppointments(status,category,startDate,endDate,sortOrder)
-            .subscribe(
-                response => {
-                    this.appointmentsAllTimeYears = this.getAppointmentsAllTimeYears(response),
-                    this.appointmentsYear = this.appointmentsAllTimeYears[0],
-                    this.startDate = "01-01-"+this.appointmentsYear,
-                    this.endDate = "31-12-"+this.appointmentsYear,
-                    this.getAppointments(this.status,this.category,this.startDate,this.endDate,this.sortOrder),
-                    loading.dismiss()
-                },
-                error => {
-                    console.log("Error HTTP Get Service"),
-                    loading.dismiss(),
-                    this.presentToast('Não foi possível ligar ao serviço!')
-                }
-            );
-    }
-
-    getAppointmentsAllTimeYears(items) {
-
-        let years = [];
- 
-        items.forEach((value, index) => {
-            
-            let year = new Date(value.date).getFullYear().toString();
-            
-            if ( years.indexOf(year) < 0 ) {
-                years.push(year);
-            } 
-            
-        });
-
-        return years;
-
-    }
-    
     itemTapped(event, item) {
         // That's right, we're pushing to ourselves!
         let nav = this.app.getRootNav();

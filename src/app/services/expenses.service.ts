@@ -65,6 +65,16 @@ export class ExpensesService{
             //.catch(this.handleError);
     }
 
+    getExpensesYears(category:String): Observable<any> {
+        let headers = new Headers();
+        headers.append('Authorization', 'Basic ' + this.auth_enc);
+        let options = new RequestOptions({ headers: headers });
+
+        return this.http.get(this.baseUrl+'/expenses/years?categories='+category,options)
+            .map(res => res.json());
+            //.catch(this.handleError);
+    }
+
     private handleError(error: Response) {
         console.log(error);
         return Observable.throw(error.json().error || 'Server error');

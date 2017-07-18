@@ -14,7 +14,7 @@
     <ion-list>
       <ion-item>
         <ion-label stacked>Data</ion-label>
-        <ion-datetime [(ngModel)]="date" name="date" displayFormat="DD-MM-YYYY HH:mm" required></ion-datetime>
+        <ion-datetime [(ngModel)]="date" name="date" max="2099" displayFormat="DD-MM-YYYY HH:mm" required></ion-datetime>
       </ion-item>
       <ion-item>
         <ion-label stacked>Cliente</ion-label>
